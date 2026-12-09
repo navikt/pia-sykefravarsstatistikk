@@ -1,21 +1,21 @@
 val arrowCoreVersion = "2.3.0.1"
 val iaFellesVersion = "2.0.4"
-val flywayPostgresqlVersion = "13.12.1"
+val flywayPostgresqlVersion = "13.13.0"
 val hikariVersion = "7.1.0"
 val kafkaClientVersion = "4.4.0"
-val kotestVersion = "6.2.6"
+val kotestVersion = "6.2.7"
 val kotlinVersion = "2.4.21" // OBS: CodeQL støtter ikke Kotlin > 2.3.0
-val ktorVersion = "3.6.1"
-val logbackVersion = "1.6.6"
+val ktorVersion = "3.6.2"
+val logbackVersion = "1.6.8"
 val logstashLogbackEncoderVersion = "9.0"
-val mockOAuth2ServerVersion = "6.1.4"
-val mockServerVersion = "2.52.2"
-val nimbusJoseJwtVersion = "10.10"
-val opentelemetryLogbackMdcVersion = "2.33.1-alpha"
-val prometheusVersion = "1.17.2"
+val mockOAuth2ServerVersion = "6.1.5"
+val mockServerVersion = "2.52.4"
+val nimbusJoseJwtVersion = "10.11"
+val opentelemetryLogbackMdcVersion = "2.34.0-alpha"
+val prometheusVersion = "1.18.0"
 val testcontainersVersion = "2.0.5"
 val testcontainersFakeGCSVersion = "0.3.0"
-val yawkLz4JavaVersion = "1.14.0"
+val yawkLz4JavaVersion = "1.15.0"
 
 plugins {
     kotlin("jvm") version "2.4.21"
@@ -42,6 +42,8 @@ repositories {
 }
 
 dependencies {
+    implementation(platform("io.netty:netty-bom:4.2.22.Final"))
+
     implementation("com.nimbusds:nimbus-jose-jwt:$nimbusJoseJwtVersion")
     implementation("io.arrow-kt:arrow-core:$arrowCoreVersion")
     implementation("io.ktor:ktor-server-core-jvm:$ktorVersion")
@@ -72,7 +74,7 @@ dependencies {
     }
 
     // Database
-    implementation("org.postgresql:postgresql:42.7.14")
+    implementation("org.postgresql:postgresql:42.7.15")
     implementation("com.zaxxer:HikariCP:$hikariVersion")
     implementation("org.flywaydb:flyway-database-postgresql:$flywayPostgresqlVersion")
     implementation("com.github.seratch:kotliquery:1.9.1")
@@ -109,20 +111,12 @@ dependencies {
             version { require("3.3.0") }
             because("versjoner <= 3.2.0 har sårbarhet. inkludert i logstash-logback-encoder:9.0")
         }
-        implementation("io.netty:netty-codec-http2") {
-            version {
-                require("4.2.20.Final")
-            }
-            because(
-                "versjoner < 4.2.18.Final har sårbarhet",
-            )
-        }
         implementation("io.opentelemetry:opentelemetry-api") {
             version { require("1.68.0") }
             because("versjoner <= 1.61.0 har sårbarhet. Transitive deps i opentelemetry-logback-mdc-1.0 2.27.0-alpha")
         }
         testImplementation("org.apache.commons:commons-lang3") {
-            version { require("3.21.0") }
+            version { require("3.22.0") }
             because("Oppdaterer transitiv testavhengighet")
         }
         testImplementation("net.minidev:json-smart") {
