@@ -1,25 +1,25 @@
 val arrowCoreVersion = "2.3.0.1"
 val iaFellesVersion = "2.0.4"
-val flywayPostgresqlVersion = "13.13.0"
+val flywayPostgresqlVersion = "13.14.0"
 val hikariVersion = "7.1.0"
 val kafkaClientVersion = "4.4.0"
 val kotestVersion = "6.2.7"
-val kotlinVersion = "2.4.21" // OBS: CodeQL støtter ikke Kotlin > 2.3.0
+val kotlinVersion = "2.5.0" // OBS: CodeQL støtter ikke Kotlin > 2.3.0
 val ktorVersion = "3.6.2"
 val logbackVersion = "1.6.8"
 val logstashLogbackEncoderVersion = "9.0"
-val mockOAuth2ServerVersion = "6.1.5"
+val mockOAuth2ServerVersion = "8.0.1"
 val mockServerVersion = "2.52.4"
-val nimbusJoseJwtVersion = "10.11"
+val nimbusJoseJwtVersion = "10.11.1"
 val opentelemetryLogbackMdcVersion = "2.34.0-alpha"
 val prometheusVersion = "1.18.0"
 val testcontainersVersion = "2.0.5"
 val testcontainersFakeGCSVersion = "0.3.0"
-val yawkLz4JavaVersion = "1.15.0"
+val yawkLz4JavaVersion = "1.16.0"
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    kotlin("plugin.serialization") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
     id("application")
 }
 
