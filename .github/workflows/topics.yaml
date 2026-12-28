@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Deploy topics to ${{ matrix.cluster }}
-        uses: nais/deploy/actions/deploy@6a9dcd6df697ec2d38edc78cadb0b9acd1232f50 # tag v3
+        uses: nais/deploy/actions/deploy@1ead4f74856225c2cb9edfe1acbf508407175dc0 # tag v3
         env:
           CLUSTER: ${{ matrix.cluster }}-gcp
           RESOURCE: "\
